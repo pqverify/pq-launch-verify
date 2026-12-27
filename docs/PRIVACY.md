@@ -9,6 +9,12 @@
 | 协议清单 | 保留合约地址、部署交易哈希、代码哈希和公钥哈希。部署交易同样可关联部署人 |
 | 省略项 | 创建者与部署者钱包字段、首买金额、完整构造参数、交易与回执原文、完整调用轨迹、私有 RPC、本机路径、密钥和运行日志 |
 
+## 铭文实验
+
+[分叉样本](../labs/pq-inscription/evidence/README.zh.md)使用临时测试身份。复验材料保留公开测试地址、公钥、签名、证明、公开输入和密文哈希。样本省略原始密文、交易原文、恢复密钥与设备配置。主网样本代币的发行记录仍可追溯。
+
+[STARK 复验样本](../labs/pq-inscription/stark/README.zh.md)同样只用临时测试身份。公开地址是协议合约和实验地址，金额为模拟值。账目表为解释结算特意列出测试份额，样本不含原始密文。复验命令备好依赖后可离线执行。
+
 ## 本地使用
 
 - `node --test test/verify.test.mjs` 和 `node scripts/check.mjs` 在离线环境运行。其余查询需要向 RPC 发送公开的链上查询数据。节点运营者可能看到请求方 IP、查询地址与时间。
@@ -20,3 +26,7 @@
 ## English
 
 The public report minimizes disclosure. The CA, block, deployment hashes and contract addresses remain linkable to public transactions and senders. The vector contains only public verification material. RPC providers can see requests and network metadata. Keep credentials local and share the filtered CLI report only after checking the input address. Raw SDK output includes additional fields and should be kept private.
+
+The [inscription fork samples](../labs/pq-inscription/evidence/README.md) use disposable test identities. They include test addresses, public keys, signatures, proofs, public inputs and ciphertext hashes. Raw encrypted messages, full transactions, recovery secrets and device specifications are omitted. The mainnet sample token still links to its public issuance history.
+
+The [STARK replay](../labs/pq-inscription/stark/README.md) uses disposable test identities. The published addresses are protocol contracts and local test addresses. The example amounts and balances illustrate simulated settlement. With the dependencies installed the replay runs offline.

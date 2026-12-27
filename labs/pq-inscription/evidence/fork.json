@@ -1,0 +1,108 @@
+{
+  "block": 141836319,
+  "mode": "Anvil local BSC fork / Osaka rules",
+  "token": "0x19Fe6ad4389eC7053fCE35D12Cd2573148b07777",
+  "dividend": "0x4C206dECA36afd9456E9a76B54882A31De6ef3C1",
+  "checks": [
+    "registry pinned bytecode matched",
+    "slhVerifier pinned bytecode matched",
+    "mlVerifier pinned bytecode matched",
+    "rejected pq",
+    "backup ciphertext covered by both signatures; changed ciphertext rejected",
+    "unrelated recovery seed opened no notes",
+    "two distinct Flap distributions settled in sequence using only the original recovery seed",
+    "missing note event rejected against on-chain counters and Merkle tree",
+    "rejected pq",
+    "rejected spent",
+    "two users restored in fresh processes, independently redeemed to new addresses, payouts reconciled, no active notes left"
+  ],
+  "rows": [
+    {
+      "op": "wrap",
+      "proofMs": 507.5568999999996,
+      "slhMs": 1917.3751999999986,
+      "mlMs": 6.395400000001246,
+      "gas": 6259416,
+      "bytes": 15524
+    },
+    {
+      "op": "split",
+      "notes": 1,
+      "spent": 0,
+      "opened": 1,
+      "live": 1,
+      "scanMs": 287.13700000000006,
+      "proofMs": 709.6779,
+      "slhMs": 1890.6724,
+      "mlMs": 9.960700000000088,
+      "gas": 6498116,
+      "bytes": 16804
+    },
+    {
+      "op": "credit1",
+      "notes": 3,
+      "spent": 1,
+      "opened": 2,
+      "live": 1,
+      "scanMs": 549.1673,
+      "proofMs": 564.0405000000001,
+      "slhMs": 1917.537,
+      "mlMs": 5.141800000000103,
+      "gas": 5895956,
+      "bytes": 15524
+    },
+    {
+      "op": "credit2",
+      "notes": 4,
+      "spent": 2,
+      "opened": 3,
+      "live": 1,
+      "scanMs": 803.6088,
+      "proofMs": 538.2982999999999,
+      "slhMs": 1916.2767000000001,
+      "mlMs": 9.000800000000027,
+      "gas": 5791042,
+      "bytes": 15524
+    },
+    {
+      "op": "exitA",
+      "notes": 5,
+      "spent": 3,
+      "opened": 4,
+      "live": 1,
+      "scanMs": 1076.0085,
+      "proofMs": 545.1828,
+      "slhMs": 1896.8291000000002,
+      "mlMs": 8.396199999999908,
+      "gas": 5116083,
+      "bytes": 14244
+    },
+    {
+      "op": "exitB",
+      "notes": 5,
+      "spent": 4,
+      "opened": 1,
+      "live": 1,
+      "scanMs": 294.2475,
+      "proofMs": 553.7688,
+      "slhMs": 1898.4644,
+      "mlMs": 11.812400000000025,
+      "gas": 4990320,
+      "bytes": 14244
+    }
+  ],
+  "blockHash": "0x693c01600e231b29b59512f710f367888729de59cb5c0ffd456a77a34624eac1",
+  "deploy": {
+    "Groth16Verifier": 527184,
+    "PoseidonT3": 3612021,
+    "Recoverable": 2370770
+  },
+  "approvalGas": 48948,
+  "payout": {
+    "paidA": "1665438908000000",
+    "paidB": "713759532000000",
+    "received": "2379198440893293",
+    "residue": "893293",
+    "manualDistribution": "2000000000000000000"
+  }
+}

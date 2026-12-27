@@ -1,0 +1,247 @@
+{
+  "block": 141836319,
+  "blockHash": "0x693c01600e231b29b59512f710f367888729de59cb5c0ffd456a77a34624eac1",
+  "token": "0x19Fe6ad4389eC7053fCE35D12Cd2573148b07777",
+  "dividend": "0x4C206dECA36afd9456E9a76B54882A31De6ef3C1",
+  "approvalGas": 48948,
+  "verifierDeploymentGas": 46455472,
+  "poolDeploymentGas": 1380156,
+  "batch20": {
+    "stark": [
+      {
+        "label": "wrap",
+        "gas": 8049013,
+        "starkGas": 2096704,
+        "pqGas": 4316174,
+        "proofBytes": 69766,
+        "calldataBytes": 87364
+      },
+      {
+        "label": "split",
+        "gas": 7941552,
+        "starkGas": 2089257,
+        "pqGas": 4327675,
+        "proofBytes": 69311,
+        "calldataBytes": 88164
+      },
+      {
+        "label": "credit1",
+        "gas": 8069128,
+        "starkGas": 2107551,
+        "pqGas": 4399690,
+        "proofBytes": 70606,
+        "calldataBytes": 88196
+      },
+      {
+        "label": "credit2",
+        "gas": 7956221,
+        "starkGas": 2102650,
+        "pqGas": 4332132,
+        "proofBytes": 70221,
+        "calldataBytes": 87812
+      },
+      {
+        "label": "exitA",
+        "gas": 8188240,
+        "starkGas": 2108952,
+        "pqGas": 4433144,
+        "proofBytes": 70711,
+        "calldataBytes": 87012
+      },
+      {
+        "label": "exitB",
+        "gas": 8122939,
+        "starkGas": 2095335,
+        "pqGas": 4416201,
+        "proofBytes": 69731,
+        "calldataBytes": 86052
+      }
+    ],
+    "groth16": [
+      {
+        "op": "wrap",
+        "gas": 6261666,
+        "groth16Gas": 248747,
+        "pqGas": 4365951
+      },
+      {
+        "op": "split",
+        "gas": 6480709,
+        "groth16Gas": 248747,
+        "pqGas": 4329252
+      },
+      {
+        "op": "credit1",
+        "gas": 5865238,
+        "groth16Gas": 248747,
+        "pqGas": 4400541
+      },
+      {
+        "op": "credit2",
+        "gas": 5746184,
+        "groth16Gas": 248747,
+        "pqGas": 4310580
+      },
+      {
+        "op": "exitA",
+        "gas": 5087362,
+        "groth16Gas": 248747,
+        "pqGas": 4355491
+      },
+      {
+        "op": "exitB",
+        "gas": 5039336,
+        "groth16Gas": 248747,
+        "pqGas": 4326704
+      }
+    ],
+    "batches": [
+      {
+        "gas": 105337,
+        "credited": "23791984408932943",
+        "duplicateAmount": 0
+      },
+      {
+        "gas": 88237,
+        "credited": "23791984408932943",
+        "duplicateAmount": 0
+      }
+    ]
+  },
+  "starkProverMs": {
+    "wrap": [
+      1635,
+      1722,
+      1447,
+      878,
+      943
+    ],
+    "split": [
+      1704,
+      1629,
+      1329,
+      1184,
+      1090
+    ],
+    "credit": [
+      1514,
+      1305,
+      1403,
+      1054,
+      1294
+    ],
+    "exit": [
+      1107,
+      1096,
+      1008,
+      1339,
+      2182
+    ]
+  },
+  "groth16ProverMs": {
+    "wrap": [
+      527,
+      519,
+      517,
+      520,
+      534
+    ],
+    "split": [
+      521,
+      551,
+      523,
+      554,
+      539
+    ],
+    "credit": [
+      533,
+      525,
+      545,
+      524,
+      535
+    ],
+    "exit": [
+      535,
+      545,
+      525,
+      517,
+      538
+    ]
+  },
+  "batch-20Wei": {
+    "stark": {
+      "received": "47583968817865886",
+      "paidA": "33308778171200000",
+      "paidB": "14275190644800000",
+      "residue": "1865886"
+    },
+    "groth16": {
+      "received": "47583968817865886",
+      "paidA": "33308778171200000",
+      "paidB": "14275190644800000",
+      "residue": "1865886"
+    }
+  },
+  "manual-1Wei": {
+    "stark": {
+      "received": "2379198440893293",
+      "paidA": "1665438908000000",
+      "paidB": "713759532000000",
+      "residue": "893293"
+    },
+    "groth16": {
+      "received": "2379198440893293",
+      "paidA": "1665438908000000",
+      "paidB": "713759532000000",
+      "residue": "893293"
+    }
+  },
+  "fiveRounds": {
+    "receipts": [
+      {
+        "round": 1,
+        "amount": "23791984408932943",
+        "total": "1000000",
+        "index": "23791984408"
+      },
+      {
+        "round": 2,
+        "amount": "23791984408932943",
+        "total": "1000000",
+        "index": "47583968816"
+      },
+      {
+        "round": 3,
+        "amount": "35687976613399415",
+        "total": "1500000",
+        "index": "71375953224"
+      },
+      {
+        "round": 4,
+        "amount": "19033587527146354",
+        "total": "800000",
+        "index": "95167937632"
+      },
+      {
+        "round": 5,
+        "amount": "11895992204466471",
+        "total": "500000",
+        "index": "118959922040"
+      }
+    ],
+    "starkWei": {
+      "A": "57100762579200000",
+      "B": "21412785967200000",
+      "C": "35687976612000000",
+      "dust": "4478126",
+      "sum": "114201525162878126"
+    },
+    "groth16Wei": {
+      "A": "57100762579200000",
+      "B": "21412785967200000",
+      "C": "35687976612000000",
+      "dust": "4478126",
+      "sum": "114201525162878126"
+    }
+  }
+}

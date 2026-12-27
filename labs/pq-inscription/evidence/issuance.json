@@ -1,0 +1,31 @@
+{
+  "sdkVersion": "1.0.0",
+  "protocol": "PQFlap.Launcher.v1",
+  "token": "0x19fe6ad4389ec7053fce35d12cd2573148b07777",
+  "chainId": 56,
+  "verdict": "VERIFIED",
+  "launchBlock": "141746441",
+  "launchMode": "EVM",
+  "registryModeNow": "EVM",
+  "keyVersion": 0,
+  "digest": "0x29ec708884671e20bf473b57a16c35aff2ead8301a20808ee583752a0cc438d9",
+  "checks": {
+    "official_launcher": "pass",
+    "official_registry": "pass",
+    "bytecode": "pass",
+    "protocol_version": "pass",
+    "signing_keys": "pass",
+    "launch_transaction": "pass",
+    "signed_parameters": "pass",
+    "ml_dsa_65": "pass",
+    "slh_dsa_128s": "pass"
+  },
+  "evmReplay": {
+    "mlDsa65": true,
+    "slhDsaSha2_128s": true
+  },
+  "mainnetNative": {
+    "mlDsa65": "NOT_ACTIVE",
+    "slhDsaSha2_128s": "NOT_ACTIVE"
+  }
+}

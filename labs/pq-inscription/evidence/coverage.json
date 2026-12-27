@@ -1,0 +1,93 @@
+{
+  "chain": 56,
+  "block": 141839559,
+  "hash": "0x31d62211c4c5185b875e5f89c86c3f97989057ad7207ac83a47d3fdabfbe96c3",
+  "launcher": "0x1125f4e46065fb260293ec8ac5e3d7ca25593283",
+  "count": 84,
+  "records": 84,
+  "dividendContracts": 84,
+  "quotes": [
+    {
+      "quote": "0x0000000000000000000000000000000000000000",
+      "symbol": "BNB",
+      "tokens": 73,
+      "configuredExpectedPayout": 73,
+      "min10000": 73,
+      "decimals18": 73,
+      "configuredPayouts": [
+        "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c"
+      ]
+    },
+    {
+      "quote": "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c",
+      "symbol": "BTCB",
+      "tokens": 4,
+      "configuredExpectedPayout": 4,
+      "min10000": 4,
+      "decimals18": 4,
+      "configuredPayouts": [
+        "0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c"
+      ]
+    },
+    {
+      "quote": "0x38Dd26788Cf2d901E3aBf04efE3007d459d0Fc53",
+      "symbol": "ANTB",
+      "tokens": 2,
+      "configuredExpectedPayout": 2,
+      "min10000": 2,
+      "decimals18": 2,
+      "configuredPayouts": [
+        "0x38Dd26788Cf2d901E3aBf04efE3007d459d0Fc53"
+      ]
+    },
+    {
+      "quote": "0x21cAef8A43163Eea865baeE23b9C2E327696A3bf",
+      "symbol": "XAUt",
+      "tokens": 1,
+      "configuredExpectedPayout": 1,
+      "min10000": 1,
+      "decimals18": 1,
+      "configuredPayouts": [
+        "0x21cAef8A43163Eea865baeE23b9C2E327696A3bf"
+      ]
+    },
+    {
+      "quote": "0xbe9D156892E55e7154BcD3cB0FEA677F9D3103E1",
+      "symbol": "SPCXB",
+      "tokens": 2,
+      "configuredExpectedPayout": 2,
+      "min10000": 2,
+      "decimals18": 2,
+      "configuredPayouts": [
+        "0xbe9D156892E55e7154BcD3cB0FEA677F9D3103E1"
+      ]
+    },
+    {
+      "quote": "0x02Fca66C1D1aFB4E2A7884261eB00F63598a7436",
+      "symbol": "NVDAB",
+      "tokens": 1,
+      "configuredExpectedPayout": 1,
+      "min10000": 1,
+      "decimals18": 1,
+      "configuredPayouts": [
+        "0x02Fca66C1D1aFB4E2A7884261eB00F63598a7436"
+      ]
+    },
+    {
+      "quote": "0x205812CdBed920aFf76C6580abD681a46D11efc7",
+      "symbol": "QQQB",
+      "tokens": 1,
+      "configuredExpectedPayout": 1,
+      "min10000": 1,
+      "decimals18": 1,
+      "configuredPayouts": [
+        "0x205812CdBed920aFf76C6580abD681a46D11efc7"
+      ]
+    }
+  ],
+  "readFailures": {
+    "payout": 0,
+    "threshold": 0,
+    "decimals": 0
+  }
+}

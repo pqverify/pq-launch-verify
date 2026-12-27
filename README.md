@@ -2,6 +2,16 @@
 
 # PQ Launch Pre｜BSC 主网代币发行的后量子双签实验
 
+**发行时，平台签名。封装后，持有人签名。**
+
+[量子狗的主网发行记录](labs/pq-inscription/evidence/issuance.json)里，两份后量子签名确认了代币的发行条件。[PQ Inscription 提案](labs/pq-inscription/README.zh.md)让持有人用自己的两份签名支配已封装的代币和分红。留在普通钱包的部分照常交易。
+
+在 BSC 本地分叉上，一位持有人封装了 100 万枚量子狗，随后将其中 30 万枚转给另一人。两人分别向新地址赎回 70 万和 30 万枚原币及各自的分红。赎回时无需原钱包签名。封装池逐笔核验双签和 zk-STARK 证明。仅凭原钱包私钥无法满足赎回条件。
+
+**[查看提案](labs/pq-inscription/README.zh.md)　·　[复验 12 份签名和 6 份 STARK 证明](labs/pq-inscription/stark/README.zh.md)　·　[查看五轮分红](labs/pq-inscription/stark/README.zh.md#settlement)**
+
+> **进度**　计划在本次提案更新发布后的 24 小时内反复测试并上线前端预览。暂未开放真实存款。
+
 [![PQ-Signed](standards/pq-signed/assets/pq-signed.svg)](standards/pq-signed/README.zh.md)
 
 **[PQ-Signed 开放验证标准 · 公开草案 0.1](standards/pq-signed/README.zh.md)**
@@ -92,8 +102,8 @@ SDK 1.0.0 · SHA-256
 
 </details>
 
-## 证明范围
+## 主网发行验证的范围
 
-平台的两把后量子密钥签署同一份发行摘要。普通钱包仍用 ECDSA 提交交易。此验证涵盖该笔发行，无法保证后续 ERC-20 转账、持有人钱包或投资安全。项目为未经独立安全审计的实验版本。上述样本说明两条路径在这些输入上判断一致，不代表所有输入等价或获得官方认证。
+主网发行记录验证平台签署的发行条件。普通钱包仍用 ECDSA 交易。[PQ Inscription 提案](labs/pq-inscription/README.zh.md)另行测试持有人对已封装资产的授权。两条验签路径在公开样本上结果一致，实验合约尚未独立审计。
 
-[MIT 许可](LICENSE) · [第三方许可](THIRD-PARTY-NOTICES.txt) · [验签器源码版本与许可](contracts/verifiers/)
+[主仓库 MIT 许可](LICENSE) · [STARK 复验器 AGPL](labs/pq-inscription/stark/verifier/LICENSE) · [第三方许可](THIRD-PARTY-NOTICES.txt) · [验签器源码版本与许可](contracts/verifiers/)

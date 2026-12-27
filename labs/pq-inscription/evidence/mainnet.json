@@ -1,0 +1,97 @@
+{
+  "source": "synthetic local BSC fork samples",
+  "replayChain": 56,
+  "block": 141840419,
+  "operations": [
+    {
+      "op": "wrap",
+      "digest": "0x7f3904fbb92b72ccd96b11cb84cee6f4022f3265dbd56f4a15ef88aad7069679",
+      "signatures": "2/2",
+      "groth16": "PASS",
+      "oneBitRejectedLocally": "2/2",
+      "0x71": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      },
+      "0x72": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      }
+    },
+    {
+      "op": "split",
+      "digest": "0x916b1bf482e788f83441d5af0b68c381c42198382b1715092508736ec6e24aa7",
+      "signatures": "2/2",
+      "groth16": "PASS",
+      "oneBitRejectedLocally": "2/2",
+      "0x71": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      },
+      "0x72": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      }
+    },
+    {
+      "op": "credit1",
+      "digest": "0x1d0b2b163a63be827411539fd1027cc7bcb3aad121e198fac81aea7c49877f76",
+      "signatures": "2/2",
+      "groth16": "PASS",
+      "oneBitRejectedLocally": "2/2",
+      "0x71": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      },
+      "0x72": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      }
+    },
+    {
+      "op": "credit2",
+      "digest": "0x4b9f5184dcc6beeaa2e87a693bbbdd1737e84718a6813b1e601b0f3ef29a986c",
+      "signatures": "2/2",
+      "groth16": "PASS",
+      "oneBitRejectedLocally": "2/2",
+      "0x71": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      },
+      "0x72": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      }
+    },
+    {
+      "op": "exitA",
+      "digest": "0xf2446e0d2465c5e9fd1738f57b37122019f175eb5636632ef6ba947ee2684ad6",
+      "signatures": "2/2",
+      "groth16": "PASS",
+      "oneBitRejectedLocally": "2/2",
+      "0x71": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      },
+      "0x72": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      }
+    },
+    {
+      "op": "exitB",
+      "digest": "0xfc277277d925dfb742803890d362233991de4d0f2a291a4d5484487a14ffbb6a",
+      "signatures": "2/2",
+      "groth16": "PASS",
+      "oneBitRejectedLocally": "2/2",
+      "0x71": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      },
+      "0x72": {
+        "original": "EMPTY",
+        "oneBitChanged": "EMPTY"
+      }
+    }
+  ]
+}

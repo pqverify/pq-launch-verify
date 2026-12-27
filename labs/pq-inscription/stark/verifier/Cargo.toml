@@ -1,0 +1,10 @@
+[package]
+name = "pq-inscription-replay"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "AGPL-3.0-or-later"
+
+[dependencies]
+air8 = { git = "https://github.com/NON-OS/STARKs", rev = "34fa23bed3fa6562c8e8d7a3333e8928c59f9390" }
+stark8 = { git = "https://github.com/NON-OS/STARKs", rev = "34fa23bed3fa6562c8e8d7a3333e8928c59f9390" }

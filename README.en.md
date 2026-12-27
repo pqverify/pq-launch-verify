@@ -2,6 +2,16 @@
 
 # PQ Launch Pre | Dual post-quantum authorization on BSC
 
+**The platform signs the launch. Holders sign each spend.**
+
+[Quantum Inu’s issuance record](labs/pq-inscription/evidence/issuance.json) shows two post-quantum signatures over the launch terms. The [PQ Inscription proposal](labs/pq-inscription/README.md) gives holders their own pair of keys to control wrapped tokens and dividends. Tokens left in a regular wallet trade as usual.
+
+On a local BSC fork, one holder wrapped a million Quantum Inu and transferred 300,000 to another holder. They redeemed 700,000 and 300,000 tokens plus dividends to new addresses without a signature from the original wallet. The pool checked two signatures and a zk-STARK proof at each step. The original wallet key alone cannot authorize redemption.
+
+**[Read the proposal](labs/pq-inscription/README.md)　·　[Verify 12 signatures and 6 STARK proofs](labs/pq-inscription/stark/README.md)　·　[Inspect five dividend rounds](labs/pq-inscription/stark/README.md#settlement)**
+
+> **Progress**　We plan to repeat the tests and publish a frontend preview within 24 hours of this proposal update. Deposits remain closed.
+
 [![PQ-Signed](standards/pq-signed/assets/pq-signed.svg)](standards/pq-signed/README.md)
 
 **[PQ-Signed open verification standard · Public draft 0.1](standards/pq-signed/README.md)**
@@ -94,8 +104,8 @@ To check contract code in the same disposable checkout, install `solc@0.8.26` wi
 
 </details>
 
-## Scope
+## Scope of mainnet issuance verification
 
-The platform’s two post-quantum keys authorized one issuance digest. A conventional ECDSA wallet submitted the transaction. This experiment covers issuance only. It does not protect later ERC-20 transfers or holders' wallets. The contracts are unaudited prototypes. Agreement on the published cases does not establish equivalence for all inputs or imply official endorsement.
+The mainnet record verifies the terms signed by the platform at issuance. Regular wallets still use ECDSA. The [PQ Inscription proposal](labs/pq-inscription/README.md) separately tests holder authorization for wrapped assets. The verification paths agreed on the published samples. The prototype contracts have not been independently audited.
 
-[MIT license](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Verifier licenses](contracts/verifiers/)
+[MIT license](LICENSE) · [STARK verifier AGPL](labs/pq-inscription/stark/verifier/LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Verifier licenses](contracts/verifiers/)
