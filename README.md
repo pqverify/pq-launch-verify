@@ -2,6 +2,16 @@
 
 # PQ Launch Pre｜BSC 主网代币发行的后量子双签实验
 
+[![PQ-Signed](standards/pq-signed/assets/pq-signed.svg)](standards/pq-signed/README.zh.md)
+
+**[PQ-Signed 开放验证标准 · 公开草案 0.1](standards/pq-signed/README.zh.md)**
+
+同名代币可以复制头像和标识。输入合约地址，就能查清两份后量子签名授权了哪一次发行。钱包、区块浏览器和行情平台可以独立核验，并在对应地址旁展示可点击的标识。
+
+[复验首笔发行](standards/pq-signed/README.zh.md) · [九项核验与展示规则](standards/pq-signed/SPEC.zh.md) · [第三方接入代码](standards/pq-signed/badge.mjs)
+
+---
+
 **在 BSC 主网区块 141740444，发行合约通过两个 EVM 验签器验证了首币的两份后量子签名，随后调用 Flap 创建代币。**
 
 > **旧币原生复验无需等待 PQ Launch 切换。** BSC 主网两个原生验签接口可用后，即使 Registry 仍处于 EVM 模式，任何人也能复验已有 V1 代币的发行双签。切换后发行的 V1 新币从发行时就走原生验签。[查看 Chapel 演练和复验方法](labs/pre-to-native/README.zh.md)。

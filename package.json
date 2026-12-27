@@ -12,7 +12,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test test/verify.test.mjs",
+    "test": "node --test test/verify.test.mjs standards/pq-signed/badge.test.mjs",
     "replay": "node replay.mjs"
   },
   "dependencies": {

@@ -2,6 +2,16 @@
 
 # PQ Launch Pre | Dual post-quantum authorization on BSC
 
+[![PQ-Signed](standards/pq-signed/assets/pq-signed.svg)](standards/pq-signed/README.md)
+
+**[PQ-Signed open verification standard · Public draft 0.1](standards/pq-signed/README.md)**
+
+Anyone can copy a ticker or a badge. Start with the contract address to check exactly which launch both post-quantum signatures authorized. Wallets, explorers and trading apps can run the same checks and link each badge to the evidence.
+
+[Try a real launch](standards/pq-signed/README.md) · [Nine checks and display rules](standards/pq-signed/SPEC.md) · [Integration code](standards/pq-signed/badge.mjs)
+
+---
+
 **Before native verification was available on BSC mainnet, the first launch passed two on-chain post-quantum signature checks. Flap created the token only after both checks succeeded.**
 
 > **Existing tokens can be reverified without waiting for PQ Launch to switch.** Once both native verifiers are live on BSC mainnet, anyone can recheck a V1 launch, even while the Registry still uses EVM. V1 tokens issued after the switch use native verification from launch. [See the Chapel rehearsal and verify a token](labs/pre-to-native/README.md).
