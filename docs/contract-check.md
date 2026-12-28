@@ -1,12 +1,15 @@
 # 合约代码复验
 
-在 BSC 主网区块 **141740800**，脚本比对了两份 EVM 验签器运行时代码，并从公开编译输入重建 Launcher 和 Registry。四份运行时代码均与当时链上读取到的字节一致。
+在 BSC 主网区块 **142049334**，脚本重编译了税币发射器、CAS20 发射器和 Registry，并核对两份 EVM 验签器。五份运行时代码均与链上字节一致。每笔发行使用其中一个发射器，共享其余三个合约。
+
+在此前的主网区块 **141740800**，脚本比对了两份 EVM 验签器运行时代码，并从公开编译输入重建 Launcher 和 Registry。四份运行时代码均与当时链上读取到的字节一致。
 
 | 对象 | 比对方法 |
 | --- | --- |
 | [SLH 验签器](../contracts/verifiers/glaux/) | 仓库运行时代码、清单 Keccak-256、链上代码三方对照 |
 | [ML 验签器](../contracts/verifiers/ml-dsa-fv/) | 同上 |
 | [Launcher](../contracts/src/Launcher.sol) | 编译源码，核对创建代码和构造参数，重建 2 个不可变量后逐字节比较 |
+| [CAS20 Launcher](../contracts/src/Cas20Launcher.sol) | 编译并核对创建交易，按顺序重建 `registry`、`quoteAdmin`、`platformQuote` 三个不可变量 |
 | [Registry](../contracts/src/PQRegistry.sol) | 同上，重建 4 个不可变量 |
 
 ## 复验命令

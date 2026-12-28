@@ -2,13 +2,13 @@
 
 # PQ-Signed 验证标准
 
-**草案 0.1** · BSC 主网 · PQ Launch V1 · [概览](README.zh.md)
+**草案 0.2** · BSC 主网 · PQ Launch V1 · [概览](README.zh.md)
 
 PQ Launch 提出并维护这份开放草案。开发者可以独立实现，无需注册或申请 PQ Launch API 密钥。标识不代表 BNB Chain、区块浏览器或交易所的官方认证。本版仅规定 PQ Launch V1 的发行核验规则。其他发行方需要另行公布自己的规则和可信合约清单。
 
 ## 1. 标识证明什么
 
-对指定链和指定代币合约地址，验证器找到了成功的发行交易，重建了发行摘要，并用发行时登记的公钥验证了两份签名。两份签名对应同样的 32 字节。[Launcher](../../contracts/src/Launcher.sol#L70-L100) 要求两份都通过，才会调用 Flap。
+对指定链和指定代币合约地址，验证器找到了成功的发行交易，重建了发行摘要，并用发行时登记的公钥验证了两份签名。两份签名对应同样的 32 字节。[税币发射器](../../contracts/src/Launcher.sol#L70-L100) 和 [CAS20 发射器](../../contracts/src/Cas20Launcher.sol#L83-L117) 都要求两份签名全部通过，才会调用 Flap。
 
 两把密钥可能由同一主体控制。双签无法证明有两名独立审批人，也无法证明项目身份。截图、代币名称、元数据声明或第三方提交的 JSON 都不能直接点亮标识。
 
@@ -19,31 +19,40 @@ PQ Launch 提出并维护这份开放草案。开发者可以独立实现，无�
 | 字段 | 要求 |
 | --- | --- |
 | 网络 | BSC 主网 · `56` |
-| 协议 | `PQFlap.Launcher.v1` · 版本 `1` |
-| Launcher | `0x1125f4e46065fb260293ec8ac5e3d7ca25593283` |
+| 税币签名域 | `PQFlap.Launcher.v1` · 版本 `1` |
+| 税币发射器 | `0x1125f4e46065fb260293ec8ac5e3d7ca25593283` · 部署区块 `141739616` |
+| CAS20 签名域 | `PQFlap.Cas20.v1` · 版本 `1` |
+| CAS20 发射器 | `0xe2d82e3b4b4e46e49c07dd3e27d6fa22fca33083` · 部署区块 `142048138` |
 | Registry | `0xbf2d16f6db0827214870d4fc397930505f4a9192` |
 | 验证对象 | 指定链上完整的 20 字节代币地址 |
-| 清单 SHA-256 | `27e48f3439156d72a0312d7f7639e21af9d65f41b4960cabacce81314ff6b1e9` |
+| 清单 SHA-256 | `a8f9c39691a9346cdf0e9b7a5e2f0ba506835fa1b293fecf32e9a53034defb03` |
 
 先读取节点实际连接的链 ID。地址按字节比较。同名币、其他链的同地址代币、包装代币、交易池或迁移目标都不能继承原标识。新地址必须重新核验。
 
 ## 3. 九项发行核验
 
-以下九项**必须全部通过**。参考实现使用仓库内的 [SDK 1.0.0](../../src/index.ts) 和默认清单。其他开发者可以独立实现同样的核验。
+以下九项**必须全部通过**。参考实现使用仓库内的 [SDK 1.1.0](../../src/index.ts) 和默认清单。其他开发者可以独立实现同样的核验。
+
+先查税币发射器，确认没有记录后再查 CAS20 发射器。以持有该发行记录的发射器为准，匹配它的签名域、部署区块和运行时代码哈希。读取失败时暂不展示标识。
 
 | 检查项 | 必要证据 |
 | --- | --- |
-| `official_launcher` | 指定 Launcher 中存在该代币的发行记录，记录区块非零。 |
+| `official_launcher` | 对应发射器中存在该代币的发行记录，发行区块不早于该发射器的部署区块。 |
 | `official_registry` | Launcher 引用指定 Registry，Registry 引用指定的两个 EVM 验签器。 |
-| `bytecode` | 四个合约的运行时代码哈希与清单一致。 |
+| `bytecode` | 对应发射器、Registry 和两个 EVM 验签器的运行时代码哈希与清单一致。 |
 | `protocol_version` | 使用 V1 域和编码规则，可以重建链上记录的发行摘要。 |
 | `signing_keys` | 发行时该密钥版本有效。核对历史公钥哈希，已在清单登记的版本还需与清单一致。 |
 | `launch_transaction` | 在发行区块找到成功的 `launch` 交易，匹配发起者、目标代币、Launcher 事件、Flap 创建数据、密钥版本与摘要。 |
-| `signed_parameters` | 核对请求、记录、发行时的有效期和代币字段。按预期地址、元数据、底币、首买、税率等重建摘要。 |
+| `signed_parameters` | 核对请求、记录、发行时的有效期和代币字段。按预期地址、元数据、底币、首购金额和下列各签名域的参数重建摘要。 |
 | `ml_dsa_65` | 用登记的公钥验证 ML-DSA-65 签名。 |
 | `slh_dsa_128s` | 用登记的公钥验证 SLH-DSA-SHA2-128s 签名。 |
 
-按 [V1 摘要和编码规范](../../docs/PROTOCOL.md)处理。两种算法使用相同的原始 32 字节和空上下文，不额外哈希，不添加钱包消息前缀。盐值通过预期代币地址受到约束。密钥轮换后仍需查发行时的历史密钥，不能仅依赖要求当前版本的 Registry `check`。
+按 [V1 摘要和编码规范](../../docs/PROTOCOL.md)处理。两种算法使用相同的原始 32 字节和空上下文，不额外哈希，不添加钱包消息前缀。密钥轮换后仍需查发行时的历史密钥，不能仅依赖要求当前版本的 Registry `check`。
+
+- **税币**签署以基点计的税率（100、200 或 300）。盐值通过预期代币地址受到约束。
+- **CAS20** 直接签署盐值，同时绑定最低到账 `minOut`、保护天数 `antiFarmerDays`（0–365）、`extensionID` 和 `keccak256(extensionData)`。首购时最低到账必须大于零，无首购时两个金额都为零。只有量子狗底池（合约固定的 `platformQuote`，`0x19fe6ad4389ec7053fce35d12cd2573148b07777`）使用非零扩展 ID 和非空扩展数据。SDK 对 CAS20 返回的税率为零。
+
+SDK 的 `launchMode` 表示发行类型（`tax` 或 `cas20`）。标识脚本用 `protocol` 返回对应签名域，用 `launchMode` 返回发行时的验签方式（`EVM` 或 `NATIVE`）。
 
 SDK 同时读取历史交易、当前合约代码和部分代币字段，依赖 RPC 节点准确返回数据。读数发生冲突时暂停展示并重新核对。节点不可用本身不能证明签名错误。
 
@@ -89,6 +98,6 @@ node --test test/verify.test.mjs standards/pq-signed/badge.test.mjs
 node scripts/check.mjs
 ```
 
-[测试用例](badge.test.mjs)包括模拟状态和根据[首笔发行](../../reports/first-launch.json)构造的样本。可单独查看[两份原始签名](../../testvectors/mainnet.json)和[复验说明](../../labs/pre-to-native/README.zh.md)。当前网络状态以实时核验为准。
+[测试用例](badge.test.mjs)使用根据[首笔税币发行](../../reports/first-launch.json)构造的样本和模拟 CAS20 数据检查标识规则。CAS20 模拟数据仅用于测试，不代表主网发行记录。可单独查看[税币的两份原始签名](../../testvectors/mainnet.json)和[复验说明](../../labs/pre-to-native/README.zh.md)。当前网络状态以实时核验为准。
 
 未来任何改变展示资格的规则都要使用新的标准版本。本草案没有增加链上权限，也没有改动已发行的合约。

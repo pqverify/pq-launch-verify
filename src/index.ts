@@ -13,7 +13,7 @@ import {
 } from 'viem';
 import official from '../protocols/bsc-mainnet/v1.json';
 
-export const SDK_VERSION = '1.0.0';
+export const SDK_VERSION = '1.1.0';
 export const DEFAULT_RPC = 'https://bsc-dataseed.bnbchain.org';
 export const OFFICIAL_MANIFEST = official as unknown as Manifest;
 
@@ -21,6 +21,8 @@ export interface Contract { address: Address; codeHash: Hex }
 export interface Manifest {
   chainId: number; protocolId: string; protocolVersion: number; name: string;
   contracts: { launcher: Contract; registry: Contract; slhVerifier: Contract; mlVerifier: Contract };
+  /** CAS20 (no tax) launches use their own launcher and signing domain */
+  cas20?: { protocolId: string; launcher: Contract } | null;
   flap: { portal: Address };
   nativePrecompiles: { mlDsa65: Address; slhDsaSha2_128s: Address };
   launchKeys: { version: number; slhKeyHash: Hex; mlKeyHash: Hex }[];
@@ -48,7 +50,8 @@ export interface Report {
   mode: 'EVM' | 'NATIVE' | null; registryMode: 'EVM' | 'NATIVE' | null; native: { mlDsa65: NativeStatus; slhDsaSha2_128s: NativeStatus } | null;
   onchainEvm: { mlDsa65: boolean; slhDsaSha2_128s: boolean } | null;
   launch: { transaction: Hex; block: string; creator: Address } | null;
-  signed: { name: string; symbol: string; meta: string; quoteToken: Address; firstBuy: string; taxRate: number; deadline: string; keyVersion: number } | null;
+  signed: { name: string; symbol: string; meta: string; quoteToken: Address; firstBuy: string; taxRate: number; deadline: string; keyVersion: number; minOut?: string; antiFarmerDays?: number; salt?: Hex; extensionID?: Hex; extensionData?: Hex } | null;
+  launchMode: 'tax' | 'cas20' | null;
   digest: Hex | null; keyVersion: number | null; signatures: Signatures | null; error: string | null;
 }
 
@@ -56,6 +59,15 @@ const launcherAbi = parseAbi([
   'struct Request { address token; string name; string symbol; string meta; bytes32 salt; address quoteToken; uint96 firstBuy; uint16 taxRate; uint64 deadline; uint32 keyVersion; }',
   'struct Sigs { bytes pkS; bytes sigS; bytes pkM; bytes sigM; }',
   'struct Record { bytes32 digest; uint64 deadline; uint32 keyVersion; address quote; uint64 blockNumber; uint8 mode; uint16 taxRate; address creator; uint96 firstBuy; }',
+  'function registry() view returns (address)',
+  'function record(address token) view returns (Record)',
+  'function launch(Request r, Sigs g) payable returns (address)',
+  'event Launched(address indexed token, address indexed creator, bytes32 digest, uint32 keyVersion, uint8 mode)',
+]);
+const cas20Abi = parseAbi([
+  'struct Request { address token; string name; string symbol; string meta; bytes32 salt; address quoteToken; uint96 firstBuy; uint128 minOut; uint16 antiFarmerDays; uint64 deadline; uint32 keyVersion; bytes32 extensionID; bytes extensionData; }',
+  'struct Sigs { bytes pkS; bytes sigS; bytes pkM; bytes sigM; }',
+  'struct Record { bytes32 digest; uint64 deadline; uint32 keyVersion; address quote; uint64 blockNumber; uint8 mode; uint16 antiFarmerDays; address creator; uint96 firstBuy; uint128 minOut; }',
   'function registry() view returns (address)',
   'function record(address token) view returns (Record)',
   'function launch(Request r, Sigs g) payable returns (address)',
@@ -70,7 +82,7 @@ const registryAbi = parseAbi([
   'function mode() view returns (uint8)',
   'function verifyEvm(bytes32 digest, Sigs g) view returns (bool ml, bool slh)',
 ]);
-const tokenAbi = parseAbi(['function name() view returns (string)', 'function symbol() view returns (string)', 'function metaURI() view returns (string)', 'function buyTaxRate() view returns (uint16)']);
+const tokenAbi = parseAbi(['function name() view returns (string)', 'function symbol() view returns (string)', 'function metaURI() view returns (string)', 'function contractURI() view returns (string)', 'function buyTaxRate() view returns (uint16)']);
 const tokenCreated = ['uint256', 'address', 'uint256', 'address', 'string', 'string', 'string'].map((type) => ({ type }));
 const T = (type: string) => ({ type });
 const MODES = ['EVM', 'NATIVE'] as const;
@@ -85,6 +97,19 @@ export function launchDigest(m: {
   return keccak256(encodeAbiParameters(
     [T('bytes32'), T('uint256'), T('address'), T('bytes32'), T('bytes32'), T('address'), T('address'), T('bytes32'), T('bytes32')],
     [keccak256(toHex('PQFlap.Launcher.v1')), m.chainId, m.launcher, m.slhKeyHash, m.mlKeyHash, m.creator, m.token, text, terms],
+  ));
+}
+
+/** The 32 bytes both algorithms sign for a CAS20 launch (protocol PQFlap.Cas20.v1) */
+export function cas20Digest(m: {
+  chainId: bigint; launcher: Address; slhKeyHash: Hex; mlKeyHash: Hex; creator: Address; token: Address; salt: Hex;
+  name: string; symbol: string; meta: string; quoteToken: Address; firstBuy: bigint; minOut: bigint; antiFarmerDays: number; deadline: bigint; keyVersion: number; extensionID: Hex; extensionData: Hex;
+}): Hex {
+  const text = keccak256(encodeAbiParameters([T('bytes32'), T('bytes32'), T('bytes32')], [keccak256(toHex(m.name)), keccak256(toHex(m.symbol)), keccak256(toHex(m.meta))]));
+  const terms = keccak256(encodeAbiParameters([T('address'), T('uint96'), T('uint128'), T('uint16'), T('uint64'), T('uint32'), T('bytes32'), T('bytes32')], [m.quoteToken, m.firstBuy, m.minOut, m.antiFarmerDays, m.deadline, m.keyVersion, m.extensionID, keccak256(m.extensionData)]));
+  return keccak256(encodeAbiParameters(
+    [T('bytes32'), T('uint256'), T('address'), T('bytes32'), T('bytes32'), T('address'), T('address'), T('bytes32'), T('bytes32'), T('bytes32')],
+    [keccak256(toHex('PQFlap.Cas20.v1')), m.chainId, m.launcher, m.slhKeyHash, m.mlKeyHash, m.creator, m.token, m.salt, text, terms],
   ));
 }
 
@@ -124,7 +149,7 @@ export async function verify(token: string, options: Options = {}): Promise<Repo
   const report: Report = {
     sdkVersion: SDK_VERSION, verdict: 'UNVERIFIABLE', manifest: options.manifest ? 'custom' : 'official', checkedAt: new Date().toISOString(), rpcChainId: null,
     protocol: { name: manifest.name, id: manifest.protocolId, version: manifest.protocolVersion }, token, checks,
-    mode: null, registryMode: null, native: null, onchainEvm: null, launch: null, signed: null, digest: null, keyVersion: null, signatures: null, error: null,
+    launchMode: null, mode: null, registryMode: null, native: null, onchainEvm: null, launch: null, signed: null, digest: null, keyVersion: null, signatures: null, error: null,
   };
   const finish = (verdict?: Verdict) => {
     report.verdict = verdict ?? (checks.some((c) => c.status === 'fail') ? 'FAILED' : checks.every((c) => c.status === 'pass') ? 'VERIFIED' : 'UNVERIFIABLE');
@@ -140,23 +165,35 @@ export async function verify(token: string, options: Options = {}): Promise<Repo
     report.rpcChainId = await client.getChainId();
     if (report.rpcChainId !== manifest.chainId) { report.error = `wrong chain ${report.rpcChainId}, expected ${manifest.chainId}`; return finish(); }
 
-    const { launcher, registry, slhVerifier, mlVerifier } = manifest.contracts;
-    const codes = await Promise.all([launcher, registry, slhVerifier, mlVerifier].map((c) => client.getCode({ address: c.address })));
-    const bad = [launcher, registry, slhVerifier, mlVerifier].filter((c, i) => !codes[i] || keccak256(codes[i]!) !== c.codeHash);
+    const { registry, slhVerifier, mlVerifier } = manifest.contracts;
+    // which official launcher issued it: tax launches first, then CAS20
+    let launcher = manifest.contracts.launcher;
+    let abi: any = launcherAbi;
+    let record = await read(launcher.address, abi, 'record', [ca]);
+    let cas20 = false;
+    if (record.blockNumber === 0n && manifest.cas20) {
+      const other = await read(manifest.cas20.launcher.address, cas20Abi, 'record', [ca]);
+      if (other.blockNumber !== 0n) {
+        cas20 = true; record = other; launcher = manifest.cas20.launcher; abi = cas20Abi;
+        report.protocol = { name: manifest.name, id: manifest.cas20.protocolId, version: manifest.protocolVersion };
+      }
+    }
+    const pinned = [launcher, registry, slhVerifier, mlVerifier];
+    const codes = await Promise.all(pinned.map((c) => client.getCode({ address: c.address })));
+    const bad = pinned.filter((c, i) => !codes[i] || keccak256(codes[i]!) !== c.codeHash);
     set('bytecode', bad.length === 0, bad.length ? `code hash differs at ${bad.map((c) => c.address).join(', ')}` : 'launcher, registry and both verifiers match the manifest');
-
-    const record = await read(launcher.address, launcherAbi, 'record', [ca]);
     if (record.blockNumber === 0n) {
-      set('official_launcher', false, 'the official launcher has no record of this token');
+      set('official_launcher', false, 'no official launcher has a record of this token');
       return finish('NOT_OFFICIAL');
     }
+    report.launchMode = cas20 ? 'cas20' : 'tax';
     set('official_launcher', true, launcher.address);
     report.keyVersion = Number(record.keyVersion);
     report.digest = record.digest;
     report.mode = MODES[Number(record.mode)] ?? null;
 
     const [onRegistry, slhAddress, mlAddress, registryMode, keys] = await Promise.all([
-      read(launcher.address, launcherAbi, 'registry'), read(registry.address, registryAbi, 'slhEvm'), read(registry.address, registryAbi, 'mlEvm'),
+      read(launcher.address, abi, 'registry'), read(registry.address, registryAbi, 'slhEvm'), read(registry.address, registryAbi, 'mlEvm'),
       read(registry.address, registryAbi, 'mode'), read(registry.address, registryAbi, 'keySet', [0, record.keyVersion]),
     ]);
     const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
@@ -174,7 +211,7 @@ export async function verify(token: string, options: Options = {}): Promise<Repo
     for (const tx of block.transactions as any[]) {
       if (!tx.to || !same(tx.to, launcher.address)) continue;
       let call: any;
-      try { call = decodeFunctionData({ abi: launcherAbi, data: tx.input }); } catch { continue; }
+      try { call = decodeFunctionData({ abi, data: tx.input }); } catch { continue; }
       if (call.functionName !== 'launch' || !same(call.args[0].token, ca)) continue;
       const receipt = await client.getTransactionReceipt({ hash: tx.hash });
       if (receipt.status === 'success') { found = { tx, request: call.args[0], sigs: call.args[1], receipt }; break; }
@@ -187,7 +224,7 @@ export async function verify(token: string, options: Options = {}): Promise<Repo
     let event: any = null, flapCreated = false;
     for (const log of receipt.logs) {
       if (same(log.address, launcher.address)) {
-        try { const e = decodeEventLog({ abi: launcherAbi, data: log.data, topics: log.topics }); if (e.eventName === 'Launched' && same((e.args as any).token, ca)) event = e.args; } catch { /* other event */ }
+        try { const e = decodeEventLog({ abi, data: log.data, topics: log.topics }) as { eventName: string; args: unknown }; if (e.eventName === 'Launched' && same((e.args as any).token, ca)) event = e.args; } catch { /* other event */ }
       } else if (same(log.address, manifest.flap.portal)) {
         try {
           const [, creator, , created, name, symbol, meta] = decodeAbiParameters(tokenCreated, log.data) as any;
@@ -198,21 +235,32 @@ export async function verify(token: string, options: Options = {}): Promise<Repo
     set('launch_transaction', !!event && flapCreated && event.digest === record.digest && same(event.creator, record.creator) && Number(event.keyVersion) === Number(record.keyVersion) && same(tx.from, record.creator),
       `${tx.hash}: Launched event ${event ? 'found' : 'missing'}, Flap TokenCreated ${flapCreated ? 'found' : 'missing'}`);
 
-    const [name, symbol, meta, taxRate] = await Promise.all(['name', 'symbol', 'metaURI', 'buyTaxRate'].map((f) => read(ca, tokenAbi, f)));
-    report.signed = { name, symbol, meta, quoteToken: record.quote, firstBuy: String(record.firstBuy), taxRate: Number(record.taxRate), deadline: String(record.deadline), keyVersion: Number(record.keyVersion) };
-    const digest = launchDigest({
+    const [name, symbol, meta, taxRate] = await Promise.all([
+      read(ca, tokenAbi, 'name'), read(ca, tokenAbi, 'symbol'), read(ca, tokenAbi, cas20 ? 'contractURI' : 'metaURI'), cas20 ? 0 : read(ca, tokenAbi, 'buyTaxRate'),
+    ]);
+    const common = {
       chainId: BigInt(manifest.chainId), launcher: launcher.address, slhKeyHash: keys.slh, mlKeyHash: keys.ml, creator: record.creator, token: ca,
-      name, symbol, meta, quoteToken: record.quote, firstBuy: record.firstBuy, taxRate: Number(record.taxRate), deadline: record.deadline, keyVersion: Number(record.keyVersion),
-    });
+      name, symbol, meta, quoteToken: record.quote, firstBuy: record.firstBuy, deadline: record.deadline, keyVersion: Number(record.keyVersion),
+    };
     const differs = [
-      [request.name, name, 'name'], [request.symbol, symbol, 'symbol'], [request.meta, meta, 'image'], [Number(taxRate), Number(record.taxRate), 'tax rate'],
-      [Number(request.taxRate), Number(record.taxRate), 'signed tax rate'], [request.firstBuy, record.firstBuy, 'first buy'], [request.deadline, record.deadline, 'deadline'],
+      [request.name, name, 'name'], [request.symbol, symbol, 'symbol'], [request.meta, meta, 'image'],
+      [request.firstBuy, record.firstBuy, 'first buy'], [request.deadline, record.deadline, 'deadline'],
       [String(request.quoteToken).toLowerCase(), String(record.quote).toLowerCase(), 'quote token'], [Number(request.keyVersion), Number(record.keyVersion), 'key version'],
+      ...(cas20
+        ? [[request.minOut, record.minOut, 'minimum received'], [Number(request.antiFarmerDays), Number(record.antiFarmerDays), 'anti-farmer period']]
+        : [[Number(taxRate), Number(record.taxRate), 'tax rate'], [Number(request.taxRate), Number(record.taxRate), 'signed tax rate']]),
     ].filter(([a, b]) => a !== b).map(([, , label]) => label);
+    const digest = cas20
+      ? cas20Digest({ ...common, salt: request.salt, extensionID: request.extensionID, extensionData: request.extensionData, minOut: record.minOut, antiFarmerDays: Number(record.antiFarmerDays) })
+      : launchDigest({ ...common, taxRate: Number(record.taxRate) });
+    report.signed = {
+      name, symbol, meta, quoteToken: record.quote, firstBuy: String(record.firstBuy), taxRate: cas20 ? 0 : Number(record.taxRate), deadline: String(record.deadline), keyVersion: Number(record.keyVersion),
+      ...(cas20 ? { minOut: String(record.minOut), antiFarmerDays: Number(record.antiFarmerDays), salt: request.salt, extensionID: request.extensionID, extensionData: request.extensionData } : {}),
+    };
     if (block.timestamp > record.deadline) differs.push('mined after the deadline');
     if (digest !== record.digest) differs.push('digest');
-    set('signed_parameters', differs.length === 0, differs.length ? `mismatch: ${differs.join(', ')}` : 'token, creator, name, symbol, image, quote, first buy, tax and deadline reproduce the digest');
-    set('protocol_version', digest === record.digest, `${manifest.protocolId} v${manifest.protocolVersion}`);
+    set('signed_parameters', differs.length === 0, differs.length ? `mismatch: ${differs.join(', ')}` : `every signed parameter reproduces the digest`);
+    set('protocol_version', digest === record.digest, `${report.protocol.id} v${report.protocol.version}`);
 
     const keyed = keccak256(sigs.pkS) === keys.slh && keccak256(sigs.pkM) === keys.ml;
     const result = verifySignatures(record.digest, sigs);

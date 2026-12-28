@@ -8,7 +8,7 @@
 
 PQ-Signed 是一套开放的代币发行验证标准。输入 BNB Smart Chain 上的代币合约地址，就能独立复核发行双签。钱包、区块浏览器和行情平台可以按同一套规则展示标识，让用户点开查看证据。
 
-**公开草案 0.1** · PQ Launch V1 · BSC 主网 · [MIT 许可](../../LICENSE)
+**公开草案 0.2** · PQ Launch V1 · BSC 主网 · [MIT 许可](../../LICENSE)
 
 [复验首笔发行](https://pqverify.xyz/verify?ca=0xce116a7e137bcc72f32f721a8004b7603a037777) · [阅读标准](SPEC.zh.md) · [下载标识](assets/) · [查看参考实现](badge.mjs)
 
@@ -16,7 +16,9 @@ PQ-Signed 是一套开放的代币发行验证标准。输入 BNB Smart Chain �
 
 两个代币可以同名、同代码、用同一张头像，连标识图片也可以复制。持有人怎么判断两份签名究竟对应哪一次发行？
 
-在 PQ Launch V1，平台用两把后量子密钥签署同一组发行条件，包括预期代币地址、底币、税率和首买金额。两份签名都通过后，[Launcher](../../contracts/src/Launcher.sol#L70-L100) 才会调用 Flap 创建代币。
+在 PQ Launch V1，平台用两把后量子密钥签署同一组发行条件，包括预期代币地址、底币和首购金额。[税币发射器](../../contracts/src/Launcher.sol#L70-L100) 还绑定税率，[CAS20 发射器](../../contracts/src/Cas20Launcher.sol#L83-L117) 还绑定最低到账、AntiFarmer 保护期、盐值和扩展数据。两份签名都通过后，发射器才会调用 Flap 创建代币。
+
+草案 0.2 支持这两种发行。验证器根据发行记录确定签名域，并通过 `protocol` 返回。两种代币的标识含义相同。
 
 PQ-Signed 让任何人都能复核这个过程。只需给出代币地址，验证器就会找到原始交易、重建签名消息，再用发行时登记的公钥分别验签。即使 PQ Launch 官网离线，也能在本地完成核验。
 

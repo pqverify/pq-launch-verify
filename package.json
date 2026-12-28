@@ -1,6 +1,6 @@
 {
   "name": "pq-launch-verify",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Independent verifier for tokens issued by PQ Launch (ML-DSA-65 + SLH-DSA-SHA2-128s on BNB Chain)",
   "type": "module",
   "license": "MIT",

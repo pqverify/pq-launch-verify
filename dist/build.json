@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "sha256": {
-    "pq-verify.mjs": "1f67fbe0ebb354281d2bf1baebd183664e18b60b9cbadb9e12c103bb3ba072ec",
+    "pq-verify.mjs": "ffb8bd33a421e9518960d7ff39bafac5799f2096aa9f14778ac3275d3efc214a",
     "worker.mjs": "13306b24d8741a81ce3bd4e90c121738776b1e0aefd38c1ccad3e75c645b43f2"
   },
   "commit": null,

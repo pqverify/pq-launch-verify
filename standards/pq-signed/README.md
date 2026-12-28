@@ -8,7 +8,7 @@
 
 PQ-Signed is an open standard for answering that question from a BNB Smart Chain contract address. It gives wallets, explorers and trading apps a common rule for displaying a badge that anyone can check independently.
 
-**Public draft 0.1** · PQ Launch V1 · BSC mainnet · [MIT](../../LICENSE)
+**Public draft 0.2** · PQ Launch V1 · BSC mainnet · [MIT](../../LICENSE)
 
 [Verify the first launch](https://pqverify.xyz/verify?ca=0xce116a7e137bcc72f32f721a8004b7603a037777) · [Read the standard](SPEC.md) · [Get the badges](assets/) · [Review the code](badge.mjs)
 
@@ -16,7 +16,9 @@ PQ-Signed is an open standard for answering that question from a BNB Smart Chain
 
 Two tokens can share a name, ticker and logo. Even the badge artwork can be copied. How can a holder tell which launch the signatures belong to?
 
-With PQ Launch V1, two platform keys sign the same launch terms, including the predicted token address, quote asset, tax rate and first buy. The [Launcher](../../contracts/src/Launcher.sol#L70-L100) checks both signatures before calling Flap to create the token.
+With PQ Launch V1, two platform keys sign the same launch terms, including the predicted token address, quote asset and first buy. The [tax launcher](../../contracts/src/Launcher.sol#L70-L100) binds the tax rate. The [CAS20 launcher](../../contracts/src/Cas20Launcher.sol#L83-L117) binds the minimum output, anti-farmer period, salt and extension data. Each checks both signatures before calling Flap.
+
+Draft 0.2 covers both launchers. The verifier finds the issuance record and returns the matching signing domain in `protocol`. The badge has the same meaning for both.
 
 PQ-Signed makes that decision reproducible. Give the verifier a contract address. It finds the original transaction, rebuilds the signed message and checks both signatures against the keys registered at the time. You can run it even if the PQ Launch website is offline.
 

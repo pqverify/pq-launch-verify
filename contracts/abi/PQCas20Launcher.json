@@ -1,0 +1,516 @@
+[
+ {
+  "inputs": [
+   {
+    "internalType": "contract PQRegistry",
+    "name": "registry_",
+    "type": "address"
+   },
+   {
+    "internalType": "address",
+    "name": "quoteAdmin_",
+    "type": "address"
+   },
+   {
+    "internalType": "address",
+    "name": "platformQuote_",
+    "type": "address"
+   },
+   {
+    "internalType": "address[]",
+    "name": "quotes",
+    "type": "address[]"
+   }
+  ],
+  "stateMutability": "nonpayable",
+  "type": "constructor"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "token",
+    "type": "address"
+   },
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "creator",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "bytes32",
+    "name": "digest",
+    "type": "bytes32"
+   },
+   {
+    "indexed": false,
+    "internalType": "uint32",
+    "name": "keyVersion",
+    "type": "uint32"
+   },
+   {
+    "indexed": false,
+    "internalType": "enum PQRegistry.Mode",
+    "name": "mode",
+    "type": "uint8"
+   }
+  ],
+  "name": "Launched",
+  "type": "event"
+ },
+ {
+  "anonymous": false,
+  "inputs": [
+   {
+    "indexed": true,
+    "internalType": "address",
+    "name": "quote",
+    "type": "address"
+   },
+   {
+    "indexed": false,
+    "internalType": "bool",
+    "name": "allowed",
+    "type": "bool"
+   }
+  ],
+  "name": "QuoteSet",
+  "type": "event"
+ },
+ {
+  "inputs": [],
+  "name": "PORTAL",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "SUPPLY",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "components": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "internalType": "string",
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "internalType": "string",
+      "name": "symbol",
+      "type": "string"
+     },
+     {
+      "internalType": "string",
+      "name": "meta",
+      "type": "string"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "salt",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "quoteToken",
+      "type": "address"
+     },
+     {
+      "internalType": "uint96",
+      "name": "firstBuy",
+      "type": "uint96"
+     },
+     {
+      "internalType": "uint128",
+      "name": "minOut",
+      "type": "uint128"
+     },
+     {
+      "internalType": "uint16",
+      "name": "antiFarmerDays",
+      "type": "uint16"
+     },
+     {
+      "internalType": "uint64",
+      "name": "deadline",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint32",
+      "name": "keyVersion",
+      "type": "uint32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "extensionID",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes",
+      "name": "extensionData",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct PQCas20Launcher.Request",
+    "name": "r",
+    "type": "tuple"
+   },
+   {
+    "internalType": "address",
+    "name": "creator",
+    "type": "address"
+   }
+  ],
+  "name": "digestOf",
+  "outputs": [
+   {
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "q",
+    "type": "address"
+   }
+  ],
+  "name": "isQuoteTokenSupported",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "components": [
+     {
+      "internalType": "address",
+      "name": "token",
+      "type": "address"
+     },
+     {
+      "internalType": "string",
+      "name": "name",
+      "type": "string"
+     },
+     {
+      "internalType": "string",
+      "name": "symbol",
+      "type": "string"
+     },
+     {
+      "internalType": "string",
+      "name": "meta",
+      "type": "string"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "salt",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "address",
+      "name": "quoteToken",
+      "type": "address"
+     },
+     {
+      "internalType": "uint96",
+      "name": "firstBuy",
+      "type": "uint96"
+     },
+     {
+      "internalType": "uint128",
+      "name": "minOut",
+      "type": "uint128"
+     },
+     {
+      "internalType": "uint16",
+      "name": "antiFarmerDays",
+      "type": "uint16"
+     },
+     {
+      "internalType": "uint64",
+      "name": "deadline",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint32",
+      "name": "keyVersion",
+      "type": "uint32"
+     },
+     {
+      "internalType": "bytes32",
+      "name": "extensionID",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "bytes",
+      "name": "extensionData",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct PQCas20Launcher.Request",
+    "name": "r",
+    "type": "tuple"
+   },
+   {
+    "components": [
+     {
+      "internalType": "bytes",
+      "name": "pkS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigS",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "pkM",
+      "type": "bytes"
+     },
+     {
+      "internalType": "bytes",
+      "name": "sigM",
+      "type": "bytes"
+     }
+    ],
+    "internalType": "struct Sigs",
+    "name": "g",
+    "type": "tuple"
+   }
+  ],
+  "name": "launch",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "token",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "payable",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "platformQuote",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "quoteAdmin",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "name": "quoteAllowed",
+  "outputs": [
+   {
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "token",
+    "type": "address"
+   }
+  ],
+  "name": "record",
+  "outputs": [
+   {
+    "components": [
+     {
+      "internalType": "bytes32",
+      "name": "digest",
+      "type": "bytes32"
+     },
+     {
+      "internalType": "uint64",
+      "name": "deadline",
+      "type": "uint64"
+     },
+     {
+      "internalType": "uint32",
+      "name": "keyVersion",
+      "type": "uint32"
+     },
+     {
+      "internalType": "address",
+      "name": "quote",
+      "type": "address"
+     },
+     {
+      "internalType": "uint64",
+      "name": "blockNumber",
+      "type": "uint64"
+     },
+     {
+      "internalType": "enum PQRegistry.Mode",
+      "name": "mode",
+      "type": "uint8"
+     },
+     {
+      "internalType": "uint16",
+      "name": "antiFarmerDays",
+      "type": "uint16"
+     },
+     {
+      "internalType": "address",
+      "name": "creator",
+      "type": "address"
+     },
+     {
+      "internalType": "uint96",
+      "name": "firstBuy",
+      "type": "uint96"
+     },
+     {
+      "internalType": "uint128",
+      "name": "minOut",
+      "type": "uint128"
+     }
+    ],
+    "internalType": "struct PQCas20Launcher.Record",
+    "name": "",
+    "type": "tuple"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "registry",
+  "outputs": [
+   {
+    "internalType": "contract PQRegistry",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "address",
+    "name": "quote",
+    "type": "address"
+   },
+   {
+    "internalType": "bool",
+    "name": "allowed",
+    "type": "bool"
+   }
+  ],
+  "name": "setQuote",
+  "outputs": [],
+  "stateMutability": "nonpayable",
+  "type": "function"
+ },
+ {
+  "inputs": [],
+  "name": "tokenCount",
+  "outputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "inputs": [
+   {
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+   }
+  ],
+  "name": "tokens",
+  "outputs": [
+   {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+   }
+  ],
+  "stateMutability": "view",
+  "type": "function"
+ },
+ {
+  "stateMutability": "payable",
+  "type": "receive"
+ }
+]

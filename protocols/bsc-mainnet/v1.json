@@ -29,6 +29,15 @@
       "deployTransaction": "0x41a8529830c0e5375aea63698ddde06cdb52a41058bc354b6b2342bdccdb3d52"
     }
   },
+  "cas20": {
+    "protocolId": "PQFlap.Cas20.v1",
+    "launcher": {
+      "address": "0xe2d82e3b4b4e46e49c07dd3e27d6fa22fca33083",
+      "codeHash": "0x58b042c8d10ecc10f914eeec27b3a4a76f1181277309624dc5e8caeea0b27096",
+      "deployBlock": 142048138,
+      "deployTransaction": "0x33a26d90168afabc39a1ade513a6d98f61f6d9179d84fcc639c2a953ca56e8b0"
+    }
+  },
   "flap": {
     "portal": "0xe2cE6ab80874Fa9Fa2aAE65D277Dd6B8e65C9De0"
   },

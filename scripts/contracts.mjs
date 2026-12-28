@@ -34,9 +34,9 @@ try {
     requireMatch(await rpc('eth_getCode',[v.address,block.number])===runtime,'verifier code');
     console.log(key,'MATCH');
   }
-  for (const [name,key] of [['PQLauncher','launcher'],['PQRegistry','registry']]) {
+  for (const [name,key] of [['PQLauncher','launcher'],['PQRegistry','registry'],['PQCas20Launcher','cas20']]) {
     stage=name+' compilation';
-    const manifest=m.contracts[key];
+    const manifest=key==='cas20' ? m.cas20.launcher : m.contracts[key];
     const src=JSON.parse(read('standard-input/'+name+'.json'));
     for(const [file,{content}] of Object.entries(src.sources)) {
       if(file.startsWith('@openzeppelin-')) continue;
@@ -59,7 +59,9 @@ try {
     requireMatch(encodeAbiParameters(params,args)===argHex,'constructor');
     // solc 0.8.26 IDs in declaration order. Reconstruct every immutable from constructor arguments
     // and the separately checked verifier hashes. Never take replacements from the target bytecode.
-    const immutables=key==='launcher' ? [args[0],args[1]] :
+    if(key!=='registry') requireMatch(args[0].toLowerCase()===m.contracts.registry.address,'registry');
+    const immutables=key==='cas20' ? [args[0],args[1],args[2]] :
+      key==='launcher' ? [args[0],args[1]] :
       [args[0],args[1],m.contracts.slhVerifier.codeHash,m.contracts.mlVerifier.codeHash];
     const deployed=c.evm.deployedBytecode;
     const code=Buffer.from(deployed.object,'hex');

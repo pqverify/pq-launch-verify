@@ -14,11 +14,24 @@
 
 [![PQ-Signed](standards/pq-signed/assets/pq-signed.svg)](standards/pq-signed/README.zh.md)
 
-**[PQ-Signed 开放验证标准 · 公开草案 0.1](standards/pq-signed/README.zh.md)**
+**[PQ-Signed 开放验证标准 · 公开草案 0.2](standards/pq-signed/README.zh.md)**
 
 同名代币可以复制头像和标识。输入合约地址，就能查清两份后量子签名授权了哪一次发行。钱包、区块浏览器和行情平台可以独立核验，并在对应地址旁展示可点击的标识。
 
 [复验首笔发行](standards/pq-signed/README.zh.md) · [九项核验与展示规则](standards/pq-signed/SPEC.zh.md) · [第三方接入代码](standards/pq-signed/badge.mjs)
+
+## 一个地址，复验两种发行
+
+把**代币合约地址**交给 `node verify.mjs <CA>`。SDK 1.1.0 会查找发行记录，按对应协议重建签名消息，并用同一套登记公钥核验 ML-DSA-65 和 SLH-DSA-SHA2-128s。旧税币沿用原始交易和签名，无需迁移。
+
+| 发行方式 | 返回的协议 | 双签绑定的特有条件 |
+| --- | --- | --- |
+| [税币](contracts/src/Launcher.sol) | `PQFlap.Launcher.v1` | 买卖税率 |
+| [CAS20](contracts/src/Cas20Launcher.sol) | `PQFlap.Cas20.v1` | 最低到账、保护期、盐值和扩展数据 |
+
+CAS20 的代币买卖税为零。首购以 BNB 或量子狗直付时，发射器都会检查发币人实际收到的代币是否达到签名约定的下限。两种发行都要通过九项核验，才可展示 PQ-Signed。
+
+[CAS20 主网部署 · 区块 142048138](https://bscscan.com/tx/0x33a26d90168afabc39a1ade513a6d98f61f6d9179d84fcc639c2a953ca56e8b0) · [签名规则](docs/PROTOCOL.md#cas20) · [ABI](contracts/abi/PQCas20Launcher.json) · [五份合约代码比对](docs/contract-check.md)
 
 ---
 
@@ -55,7 +68,7 @@
 node verify.mjs 0xce116a7e137bcc72f32f721a8004b7603a037777
 ```
 
-命令行从 BSC 定位原始发行交易，核对合约代码和历史公钥，重建发行摘要，并在本地分别验签。也可以输入其他由本项目 V1 Launcher 发行的 CA。无需提供交易哈希或访问项目后端。
+命令行从 BSC 定位原始发行交易，核对合约代码和历史公钥，重建发行摘要，并在本地分别验签。也可以输入本项目两个 V1 发射器发行的其他代币地址。无需提供交易哈希或访问项目后端。
 
 > [!IMPORTANT]
 > `VERIFIED` 表示本协议的 9 项发行核验通过。原生验签结果单独显示。对于这笔发行，请先看 `launchMode = EVM`，再看 `mainnetNative` 的独立结果。
@@ -94,11 +107,11 @@ node verify.mjs 0xce116a7e137bcc72f32f721a8004b7603a037777
 命令行与网页 Worker 使用同一份 SDK。打包时已与项目网页构建目录逐字节比对。网站上线后，读者可对浏览器实际加载的文件计算 SHA-256。
 
 ```text
-SDK 1.0.0 · SHA-256
-1f67fbe0ebb354281d2bf1baebd183664e18b60b9cbadb9e12c103bb3ba072ec
+SDK 1.1.0 · SHA-256
+ffb8bd33a421e9518960d7ff39bafac5799f2096aa9f14778ac3275d3efc214a
 ```
 
-[构建和比对方法](docs/PROTOCOL.md#build) · [合约重编译与四份代码比对](docs/contract-check.md) · [V1 协议清单](protocols/bsc-mainnet/v1.json)
+[构建和比对方法](docs/PROTOCOL.md#build) · [合约重编译与五份代码比对](docs/contract-check.md) · [V1 协议清单](protocols/bsc-mainnet/v1.json)
 
 </details>
 

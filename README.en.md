@@ -14,11 +14,24 @@ On a local BSC fork, one holder wrapped a million Quantum Inu and transferred 30
 
 [![PQ-Signed](standards/pq-signed/assets/pq-signed.svg)](standards/pq-signed/README.md)
 
-**[PQ-Signed open verification standard · Public draft 0.1](standards/pq-signed/README.md)**
+**[PQ-Signed open verification standard · Public draft 0.2](standards/pq-signed/README.md)**
 
 Anyone can copy a ticker or a badge. Start with the contract address to check exactly which launch both post-quantum signatures authorized. Wallets, explorers and trading apps can run the same checks and link each badge to the evidence.
 
 [Try a real launch](standards/pq-signed/README.md) · [Nine checks and display rules](standards/pq-signed/SPEC.md) · [Integration code](standards/pq-signed/badge.mjs)
+
+## One token address, two launch protocols
+
+Run `node verify.mjs <CA>` with the **token address**. SDK 1.1.0 finds the launch record, reconstructs the message for that protocol and checks both ML-DSA-65 and SLH-DSA-SHA2-128s against the shared key registry. Existing tokens keep their original signatures and need no migration.
+
+| Launch | Protocol returned | Additional terms covered by both signatures |
+| --- | --- | --- |
+| [Tax token](contracts/src/Launcher.sol) | `PQFlap.Launcher.v1` | Trading tax rate |
+| [CAS20](contracts/src/Cas20Launcher.sol) | `PQFlap.Cas20.v1` | Minimum received, protection period, salt and extension data |
+
+CAS20 tokens have zero buy and sell tax. Whether the creator pays in BNB or directly in Quantum Inu, the launcher checks the amount the creator actually receives against the signed minimum. Both protocols require all nine issuance checks for PQ-Signed.
+
+[CAS20 deployment · BSC block 142048138](https://bscscan.com/tx/0x33a26d90168afabc39a1ade513a6d98f61f6d9179d84fcc639c2a953ca56e8b0) · [Signing rules](docs/PROTOCOL.md#cas20) · [ABI](contracts/abi/PQCas20Launcher.json) · [Runtime comparison](docs/contract-check.md)
 
 ---
 
@@ -47,7 +60,7 @@ The EVM figures come from the two child frames in the [issuance trace](reports/f
 
 ## Verify with a token address
 
-At block 141740646, the [Launcher](https://bscscan.com/address/0x1125f4e46065fb260293ec8ac5e3d7ca25593283) returned this address at index 0 and a token count of 1. [The manifest](protocols/bsc-mainnet/v1.json) pins all four contract addresses and code hashes.
+At block 141740646, the [Launcher](https://bscscan.com/address/0x1125f4e46065fb260293ec8ac5e3d7ca25593283) returned this address at index 0 and a token count of 1. [The manifest](protocols/bsc-mainnet/v1.json) pins the four contracts involved in that launch and the additional CAS20 launcher.
 
 Download the repository, open its root in a terminal and run this command with Node.js 22. The SDK is bundled. No installation, wallet or gas payment is required.
 
@@ -55,7 +68,7 @@ Download the repository, open its root in a terminal and run this command with N
 node verify.mjs 0xce116a7e137bcc72f32f721a8004b7603a037777
 ```
 
-The CLI locates the original transaction on BSC, checks the receipt, runtime code and historical public keys, reconstructs the issuance digest and verifies both signatures locally. Any token issued by this project's V1 Launcher can be checked this way. No transaction hash or project API is required.
+The CLI locates the original transaction on BSC, checks the receipt, runtime code and historical public keys, reconstructs the issuance digest and verifies both signatures locally. Any token issued by either V1 launcher in this project can be checked this way. No transaction hash or project API is required.
 
 > [!IMPORTANT]
 > `VERIFIED` covers nine issuance checks. Native verification has its own status. For this launch, read `launchMode = EVM` separately from the current `mainnetNative` result.
@@ -94,8 +107,8 @@ Set `BSC_RPC_URL` and `CHAPEL_RPC_URL` locally to select other endpoints. Set `B
 The CLI and web worker import the same SDK. At packaging, the copy in the project’s website build matched byte for byte. Compare this SHA-256 with the exact file loaded in your browser.
 
 ```text
-SDK 1.0.0 · SHA-256
-1f67fbe0ebb354281d2bf1baebd183664e18b60b9cbadb9e12c103bb3ba072ec
+SDK 1.1.0 · SHA-256
+ffb8bd33a421e9518960d7ff39bafac5799f2096aa9f14778ac3275d3efc214a
 ```
 
 To rebuild the SDK in a clean checkout, run `npm ci --ignore-scripts --no-audit --no-fund`, `npm run build` and `npm test`. Compare `dist/pq-verify.mjs` and `dist/worker.mjs` with [these hashes](dist/SHA256SUMS). The Git commit field in `build.json` may change on rebuild.
